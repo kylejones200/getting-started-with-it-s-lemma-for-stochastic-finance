@@ -37,7 +37,7 @@ def main():
     output_dir = Path(args.output_dir) if args.output_dir else Path(config['output']['figures_dir'])
     output_dir.mkdir(exist_ok=True)
     
-        t, S, ln_S = ito_log_gbm(
+    t, S, ln_S = ito_log_gbm(
         config['simulation']['gbm']['S0'],
         config['simulation']['gbm']['mu'],
         config['simulation']['gbm']['sigma'],
@@ -47,7 +47,7 @@ def main():
     )
     plot_gbm_simulation(t, S, output_dir / 'ito_gbm_logprice.png')
     
-        t_ou, r = simulate_ou(
+    t_ou, r = simulate_ou(
         config['simulation']['ou']['r0'],
         config['simulation']['ou']['mu'],
         config['simulation']['ou']['theta'],
@@ -58,14 +58,14 @@ def main():
     )
     plot_ou_process(t_ou, r, output_dir / 'ou_process.png')
     
-        Z = simulate_standard_normal_from_bm(
+    Z = simulate_standard_normal_from_bm(
         config['simulation']['standard_normal']['T'],
         config['simulation']['standard_normal']['steps'],
         config['simulation']['standard_normal']['seed']
     )
     plot_standard_normal(Z, output_dir / 'standard_normal.png')
     
-        x_vals = np.linspace(
+    x_vals = np.linspace(
         config['simulation']['steady_state']['x_min'],
         config['simulation']['steady_state']['x_max'],
         config['simulation']['steady_state']['n_points']
