@@ -1,3 +1,4 @@
+import signalplot
 import numpy as np
 import matplotlib.pyplot as plt
 import logging
@@ -7,11 +8,7 @@ import logging
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "axes.spines.top": False,
-    "axes.spines.right": False
-})
+signalplot.apply(font_family='serif')
 
 # Ito's Lemma for log(S)
 def ito_log_gbm(S0, mu, sigma, T, steps):
