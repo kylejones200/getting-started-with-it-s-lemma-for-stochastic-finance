@@ -2,14 +2,13 @@
 
 import numpy as np
 from pathlib import Path
-from typing import Tuple
 import matplotlib.pyplot as plt
 import logging
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-def ito_log_gbm(S0: float, mu: float, sigma: float, T: float, steps: int, seed: int = None) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def ito_log_gbm(S0: float, mu: float, sigma: float, T: float, steps: int, seed: int = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Apply Ito's Lemma to simulate log(S) for Geometric Brownian Motion."""
     if seed is not None:
         np.random.seed(seed)
@@ -21,7 +20,7 @@ def ito_log_gbm(S0: float, mu: float, sigma: float, T: float, steps: int, seed: 
     S = np.exp(ln_S)
     return t, S, ln_S
 
-def simulate_ou(r0: float, mu: float, theta: float, sigma: float, T: float, steps: int, seed: int = None) -> Tuple[np.ndarray, np.ndarray]:
+def simulate_ou(r0: float, mu: float, theta: float, sigma: float, T: float, steps: int, seed: int = None) -> tuple[np.ndarray, np.ndarray]:
     """Simulate Ornstein-Uhlenbeck process."""
     if seed is not None:
         np.random.seed(seed)
