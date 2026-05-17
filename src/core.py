@@ -94,23 +94,25 @@ def plot_ou_process(
 
 def plot_standard_normal(Z: np.ndarray, output_path: Path, plot: bool = False):
     """Plot standard normal distribution from Brownian increments"""
-    if plot:
-        fig, ax = plt.subplots(figsize=(10, 4))
-        ax.hist(Z, bins=50, density=True, alpha=0.6, color="#4A90A4", edgecolor="none")
-        x = np.linspace(-4, 4, 200)
-        ax.plot(
-            x,
-            (1 / np.sqrt(2 * np.pi)) * np.exp(-(x**2) / 2),
-            color="#D4A574",
-            linewidth=1.5,
-            linestyle="--",
-            label="PDF N(0,1)",
-        )
-        ax.set_xlabel("Z")
-        ax.set_ylabel("Density")
-        ax.legend(loc="best")
-        plt.savefig(output_path, dpi=100, bbox_inches="tight")
-        plt.close()
+    if not plot:
+        return
+
+    fig, ax = plt.subplots(figsize=(10, 4))
+    ax.hist(Z, bins=50, density=True, alpha=0.6, color="#4A90A4", edgecolor="none")
+    x = np.linspace(-4, 4, 200)
+    ax.plot(
+        x,
+        (1 / np.sqrt(2 * np.pi)) * np.exp(-(x**2) / 2),
+        color="#D4A574",
+        linewidth=1.5,
+        linestyle="--",
+        label="PDF N(0,1)",
+    )
+    ax.set_xlabel("Z")
+    ax.set_ylabel("Density")
+    ax.legend(loc="best")
+    plt.savefig(output_path, dpi=100, bbox_inches="tight")
+    plt.close()
 
 
 def plot_ou_steady_state(
