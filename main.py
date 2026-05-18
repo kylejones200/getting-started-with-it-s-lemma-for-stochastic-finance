@@ -23,7 +23,7 @@ logging.basicConfig(
 )
 
 
-def load_config(config_path: Path = None) -> dict:
+def load_config(config_path: Path | None = None) -> dict:
     """Load configuration from YAML file."""
     if config_path is None:
         config_path = Path(__file__).parent / "config.yaml"
@@ -39,7 +39,6 @@ def main():
         "--output-dir", type=Path, default=None, help="Output directory for plots"
     )
     args = parser.parse_args()
-
     config = load_config(args.config)
     output_dir = (
         Path(args.output_dir)
@@ -47,7 +46,6 @@ def main():
         else Path(config["output"]["figures_dir"])
     )
     output_dir.mkdir(exist_ok=True)
-
     t, S, ln_S = ito_log_gbm(
         config["simulation"]["gbm"]["S0"],
         config["simulation"]["gbm"]["mu"],
@@ -57,7 +55,6 @@ def main():
         config["simulation"]["gbm"]["seed"],
     )
     plot_gbm_simulation(t, S, output_dir / "ito_gbm_logprice.png")
-
     t_ou, r = simulate_ou(
         config["simulation"]["ou"]["r0"],
         config["simulation"]["ou"]["mu"],
@@ -68,14 +65,12 @@ def main():
         config["simulation"]["ou"]["seed"],
     )
     plot_ou_process(t_ou, r, output_dir / "ou_process.png")
-
     Z = simulate_standard_normal_from_bm(
         config["simulation"]["standard_normal"]["T"],
         config["simulation"]["standard_normal"]["steps"],
         config["simulation"]["standard_normal"]["seed"],
     )
     plot_standard_normal(Z, output_dir / "standard_normal.png")
-
     x_vals = np.linspace(
         config["simulation"]["steady_state"]["x_min"],
         config["simulation"]["steady_state"]["x_max"],
@@ -88,7 +83,6 @@ def main():
         config["simulation"]["steady_state"]["sigma"],
     )
     plot_ou_steady_state(x_vals, pdf_vals, output_dir / "ou_steady_state.png")
-
     logging.info(f"\nAnalysis complete. Figures saved to {output_dir}")
 
 

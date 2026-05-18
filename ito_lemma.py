@@ -48,11 +48,9 @@ def steady_state_ou_pdf(x, mu, theta, sigma):
     return (1 / np.sqrt(2 * np.pi * var)) * np.exp(-((x - mu) ** 2) / (2 * var))
 
 
-
 def main():
     # Simulate GBM and log-returns using Ito
     t, S, ln_S = ito_log_gbm(S0=100, mu=0.05, sigma=0.2, T=1, steps=1000)
-
     plt.figure(figsize=(10, 4))
     plt.plot(t, S, label="GBM Price")
     plt.title("GBM Simulation")
@@ -60,10 +58,8 @@ def main():
     plt.ylabel("Value")
     plt.savefig("ito_gbm_logprice.png")
     plt.show()
-
     # Simulate Ornstein-Uhlenbeck Process
     t_ou, r = simulate_ou(r0=0.03, mu=0.05, theta=0.7, sigma=0.02, T=5, steps=1000)
-
     plt.figure(figsize=(10, 4))
     plt.plot(t_ou, r, label="OU Process (Interest Rate)")
     plt.title("Ornstein-Uhlenbeck Simulation")
@@ -71,10 +67,8 @@ def main():
     plt.ylabel("Rate")
     plt.savefig("ou_process.png")
     plt.show()
-
     # Generate and plot standard normal
     Z = simulate_standard_normal_from_bm(T=1, steps=10000)
-
     plt.figure(figsize=(10, 4))
     plt.hist(Z, bins=50, density=True, alpha=0.6, label="Simulated Standard Normals")
     x = np.linspace(-4, 4, 200)
@@ -89,11 +83,9 @@ def main():
     plt.ylabel("Density")
     plt.savefig("standard_normal.png")
     plt.show()
-
     # Plot steady-state distribution
     x_vals = np.linspace(-0.02, 0.10, 300)
     pdf_vals = steady_state_ou_pdf(x_vals, mu=0.05, theta=0.7, sigma=0.02)
-
     plt.figure(figsize=(10, 4))
     plt.plot(x_vals, pdf_vals, label="Steady-State PDF")
     plt.title("Steady-State Distribution of OU Process")
