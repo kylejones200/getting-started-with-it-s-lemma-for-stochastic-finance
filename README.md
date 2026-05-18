@@ -2,6 +2,14 @@
 
 This project demonstrates Ito's Lemma and stochastic process simulations including Geometric Brownian Motion and Ornstein-Uhlenbeck processes.
 
+## Business context
+
+Stochastic calculus gives us the tools to work with randomness in motion. Classic calculus fails when the underlying variable follows a Brownian path. With Itô's Lemma and its extensions, we analyze asset prices, derive dynamics, and simulate outcomes under uncertainty. Let's look at Itô's Lemma and examine how we apply them to equities and interest rates.
+
+This handles a single process. Most practical models involve multiple variables. For two stochastic processes Xt and Yt, each with its own drift, volatility, and a possible correlation ρ. Brownian motion has infinite variation. That makes Itô calculus a second-order theory, unlike classical first-order differentials.
+
+This result shows that log returns are normally distributed. It also allows us to simulate S_t directly:
+
 ## Article
 
 Medium article: [Getting Started with Ito's Lemma for Stochastic Finance](https://medium.com/python-in-plain-english/getting-started-with-it%C3%B4s-lemma-for-stochastic-finance-6f2bd5202565)
